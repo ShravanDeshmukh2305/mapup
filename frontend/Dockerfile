@@ -3,8 +3,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-ARG VITE_API_URL=http://localhost:3001
-ARG VITE_WS_URL=ws://localhost:3001/ws/alerts
+ARG VITE_API_URL=https://mapup-yton.onrender.com
+ARG VITE_WS_URL=wss://mapup-yton.onrender.com/ws/alerts
 ENV VITE_API_URL=$VITE_API_URL
 ENV VITE_WS_URL=$VITE_WS_URL
 RUN npm run build
